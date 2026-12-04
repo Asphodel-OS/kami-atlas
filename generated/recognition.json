@@ -1,7 +1,7 @@
 {
  "source": {
-  "contracts": "../../../../../../private/tmp/claude-501/-Users-jblee/55a7ff50-f7be-4866-8191-6b28131d0209/scratchpad/kg-main/packages/contracts",
-  "ref": "HEAD",
+  "contracts": "kamigotchi/packages/contracts",
+  "ref": "origin/main",
   "commit": "eb3ebb49a5c4",
   "repo": "https://github.com/Asphodel-OS/kamigotchi-open",
   "repo_path": "packages/contracts",
@@ -9,7 +9,7 @@
    "KILL_BOUNTY_LOG": "untyped shape made in LibKill._logBounty; no deployed system reaches it; deprecated, to be deleted from the contracts (Acheron, 2026-10-16)"
   }
  },
- "generated_from": "the compiler AST of ../../../../../../private/tmp/claude-501/-Users-jblee/55a7ff50-f7be-4866-8191-6b28131d0209/scratchpad/kg-main/packages/contracts (HEAD) at eb3ebb49a5c4",
+ "generated_from": "the compiler AST of kamigotchi/packages/contracts (origin/main) at eb3ebb49a5c4",
  "about": "Recognition spec for indexers: components and systems by on-chain id; entities by EntityType value or, for untyped shapes, by creating system and write signature; records by id namespace and keys. See README: Recognition spec.",
  "components": {
   "AddressOperator": {

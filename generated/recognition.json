@@ -1,15 +1,15 @@
 {
  "source": {
-  "contracts": "kamigotchi/packages/contracts",
-  "ref": "origin/main",
-  "commit": "04cb25f8f300",
+  "contracts": "../../../../../../private/tmp/claude-501/-Users-jblee/55a7ff50-f7be-4866-8191-6b28131d0209/scratchpad/kg-main/packages/contracts",
+  "ref": "HEAD",
+  "commit": "eb3ebb49a5c4",
   "repo": "https://github.com/Asphodel-OS/kamigotchi-open",
   "repo_path": "packages/contracts",
   "left_out": {
    "KILL_BOUNTY_LOG": "untyped shape made in LibKill._logBounty; no deployed system reaches it; deprecated, to be deleted from the contracts (Acheron, 2026-10-16)"
   }
  },
- "generated_from": "the compiler AST of kamigotchi/packages/contracts (origin/main) at 04cb25f8f300",
+ "generated_from": "the compiler AST of ../../../../../../private/tmp/claude-501/-Users-jblee/55a7ff50-f7be-4866-8191-6b28131d0209/scratchpad/kg-main/packages/contracts (HEAD) at eb3ebb49a5c4",
  "about": "Recognition spec for indexers: components and systems by on-chain id; entities by EntityType value or, for untyped shapes, by creating system and write signature; records by id namespace and keys. See README: Recognition spec.",
  "components": {
   "AddressOperator": {
@@ -94,6 +94,11 @@
   "Harmony": {
    "id": "component.stat.harmony",
    "type": "Stat",
+   "indexed": false
+  },
+  "HarvestMultiplier": {
+   "id": "component.harvest.multiplier",
+   "type": "uint256",
    "indexed": false
   },
   "HasFlag": {
@@ -475,6 +480,11 @@
    "indexed": false,
    "client_name": "NextTime"
   },
+  "TimePause": {
+   "id": "component.time.pause",
+   "type": "uint256",
+   "indexed": false
+  },
   "TimeReset": {
    "id": "component.Time.Reset",
    "type": "uint256",
@@ -666,6 +676,33 @@
    "selectors": {
     "execute(bytes)": "0x09c5eabe",
     "executeTyped(uint32,uint32)": "0x276aaa75"
+   }
+  },
+  "BallotClaim": {
+   "id": "system.ballot.claim",
+   "deployed": true,
+   "writes": [
+    "EntityType",
+    "IDOwnsInventory",
+    "IndexItem",
+    "TimeLast",
+    "Value"
+   ],
+   "selectors": {
+    "execute(bytes)": "0x09c5eabe",
+    "executeTyped()": "0xe1df4ba6"
+   }
+  },
+  "BallotSettle": {
+   "id": "system.ballot.settle",
+   "deployed": true,
+   "writes": [
+    "Value"
+   ],
+   "selectors": {
+    "execute(bytes)": "0x09c5eabe",
+    "executeTyped(address,uint64,uint256,uint256,bool)": "0x94864343",
+    "resetLock(uint64)": "0xf09c1a6c"
    }
   },
   "Chat": {
@@ -891,6 +928,7 @@
    "writes": [
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsInventory",
@@ -918,6 +956,7 @@
    "writes": [
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsInventory",
@@ -942,6 +981,7 @@
    "deployed": true,
    "writes": [
     "EntityType",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsTax",
@@ -960,7 +1000,9 @@
    ],
    "selectors": {
     "execute(bytes)": "0x09c5eabe",
+    "executeAllowFailure(bytes)": "0xf00c4431",
     "executeBatched(uint256[],uint32,uint256,uint256)": "0x68f37c94",
+    "executeBatchedAllowFailure(uint256[],uint32,uint256,uint256)": "0x49814834",
     "executeTyped(uint256,uint32,uint256,uint256)": "0xc8372a87"
    }
   },
@@ -970,6 +1012,7 @@
    "writes": [
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsInventory",
@@ -1107,6 +1150,7 @@
     "BlockReveal",
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "HasFlag",
     "Health",
     "IDAnchor",
@@ -1239,6 +1283,7 @@
    "deployed": true,
    "writes": [
     "Experience",
+    "HarvestMultiplier",
     "Health",
     "Level",
     "SkillPoint",
@@ -1426,6 +1471,7 @@
    "deployed": true,
    "writes": [
     "EntityType",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsInventory",
@@ -1451,6 +1497,7 @@
    "deployed": true,
    "writes": [
     "EntityType",
+    "HarvestMultiplier",
     "Health",
     "IDOwnsInventory",
     "IndexItem",
@@ -1470,6 +1517,7 @@
     "BlockReveal",
     "EntityType",
     "For",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsEquipment",
@@ -1573,6 +1621,7 @@
     "BlockReveal",
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "HasFlag",
     "Health",
     "IDAnchor",
@@ -1783,6 +1832,7 @@
     "BlockReveal",
     "EntityType",
     "Experience",
+    "HarvestMultiplier",
     "HasFlag",
     "Health",
     "IDAnchor",
@@ -1814,6 +1864,7 @@
    "deployed": true,
    "writes": [
     "EntityType",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
     "IDOwnsSkill",
@@ -1981,6 +2032,7 @@
     "Max",
     "Period",
     "Rate",
+    "TimePause",
     "TimeStart",
     "Type",
     "Value"
@@ -1989,7 +2041,8 @@
     "addRequirement(uint32,string,string,uint32,uint256,string)": "0x1576edcb",
     "create(uint32,uint32,uint32,int32,int32,int32,int32,uint256)": "0x1b49ba87",
     "execute(bytes)": "0x09c5eabe",
-    "remove(uint32)": "0x00d84fd8"
+    "remove(uint32)": "0x00d84fd8",
+    "setPause(uint32,uint64,uint64)": "0x05dea9b2"
    }
   },
   "_AuthManageRole": {
@@ -2092,12 +2145,18 @@
   },
   "_HarvestAdmin": {
    "id": "system.harvest.admin",
-   "deployed": false,
+   "deployed": true,
    "writes": [
+    "EntityType",
+    "Experience",
+    "HarvestMultiplier",
     "Health",
     "IDAnchor",
+    "IDOwnsInventory",
     "IDType",
+    "IdHolder",
     "IdSource",
+    "IndexItem",
     "Level",
     "State",
     "Time",
@@ -2258,6 +2317,7 @@
     "Description",
     "EntityType",
     "For",
+    "HarvestMultiplier",
     "IDAnchor",
     "IdSource",
     "Index",
@@ -2283,7 +2343,8 @@
     "create(bytes)": "0xcf5ba53f",
     "execute(bytes)": "0x09c5eabe",
     "remove(uint32)": "0x00d84fd8",
-    "removeScavenge(uint32)": "0x593cf789"
+    "removeScavenge(uint32)": "0x593cf789",
+    "setMultiplier(uint32,uint32)": "0x60a19408"
    }
   },
   "_PoolRegistry": {
@@ -2756,6 +2817,18 @@
      "key_values": {
       "type_": [
        "ACCOUNT_ITEM_USE",
+       "BALLOT_CYCLE_GOLDEN",
+       "BALLOT_CYCLE_MINTED",
+       "BALLOT_CYCLE_WEIGHT",
+       "BALLOT_ELIGIBLE_WEIGHT",
+       "BALLOT_GRACE_CYCLE",
+       "BALLOT_LAST_CYCLE",
+       "BALLOT_OWED",
+       "BALLOT_POWER",
+       "BALLOT_SETTLED",
+       "BALLOT_STREAK",
+       "BALLOT_STREAK_BEST",
+       "BALLOT_VOTERS",
        "CRAFT_ITEM",
        "CRAFT_TOTAL",
        "DROPTABLE_ITEM_TOTAL",
@@ -3189,6 +3262,7 @@
     "IdSource"
    ],
    "components_later": [
+    "HarvestMultiplier",
     "State",
     "TimeLast",
     "TimeReset",
@@ -3196,6 +3270,9 @@
     "Value"
    ],
    "components_later_in": {
+    "HarvestMultiplier": [
+     "LibHarvest.setCopy"
+    ],
     "State": [
      "LibHarvest.start",
      "LibHarvest.stop"
@@ -3275,6 +3352,7 @@
    "created_by": [
     "AccountUseItem",
     "AuctionBuy",
+    "BallotClaim",
     "Craft",
     "DroptableReveal",
     "GachaBuyTicket",
@@ -3307,6 +3385,7 @@
     "TradeCreate",
     "TradeExecute",
     "_DistributeItem",
+    "_HarvestAdmin",
     "_PoolRegistry",
     "_SnapshotT2"
    ],
@@ -4401,8 +4480,14 @@
     "TimeStart",
     "Value"
    ],
-   "components_later": [],
-   "components_later_in": {},
+   "components_later": [
+    "TimePause"
+   ],
+   "components_later_in": {
+    "TimePause": [
+     "LibAuctionRegistry.setPause"
+    ]
+   },
    "created_by": [
     "_AuctionRegistry"
    ],
@@ -5117,8 +5202,14 @@
     "Name",
     "Type"
    ],
-   "components_later": [],
-   "components_later_in": {},
+   "components_later": [
+    "HarvestMultiplier"
+   ],
+   "components_later_in": {
+    "HarvestMultiplier": [
+     "LibNode.setMultiplierByIndex"
+    ]
+   },
    "created_by": [
     "_NodeRegistry"
    ],
@@ -6088,11 +6179,16 @@
    "key_values": {
     "name": [
      "ACCOUNT_STAMINA",
+     "BALLOT_CYCLE",
+     "BALLOT_RATES",
+     "BALLOT_REPORTER",
+     "BALLOT_TIERS",
      "BASE_KAMI_NAME",
      "BASE_URI",
      "ERC20_RECEIVER_ADDRESS",
      "FRIENDS_BASE_LIMIT",
      "FRIENDS_REQUEST_LIMIT",
+     "GACHA_AUTO_CREATE_DISABLED",
      "GACHA_REROLL_PRICE",
      "KAMI721_ADDRESS",
      "KAMI_HARV_BOUNTY",

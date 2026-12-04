@@ -1,8 +1,8 @@
 {
  "source": {
-  "contracts": "kamigotchi/packages/contracts",
-  "ref": "origin/main",
-  "commit": "04cb25f8f300",
+  "contracts": "../../../../../../private/tmp/claude-501/-Users-jblee/55a7ff50-f7be-4866-8191-6b28131d0209/scratchpad/kg-main/packages/contracts",
+  "ref": "HEAD",
+  "commit": "eb3ebb49a5c4",
   "repo": "https://github.com/Asphodel-OS/kamigotchi-open",
   "repo_path": "packages/contracts",
   "left_out": {
@@ -649,6 +649,7 @@
     "TAX"
    ],
    "components_later": [
+    "HarvestMultiplier",
     "State",
     "TimeLast",
     "TimeReset",
@@ -656,6 +657,9 @@
     "Value"
    ],
    "components_later_in": {
+    "HarvestMultiplier": [
+     "LibHarvest.setCopy"
+    ],
     "State": [
      "LibHarvest.start",
      "LibHarvest.stop"
@@ -683,6 +687,7 @@
    "created_by": [
     "AccountUseItem",
     "AuctionBuy",
+    "BallotClaim",
     "Craft",
     "DroptableReveal",
     "GachaBuyTicket",
@@ -715,6 +720,7 @@
     "TradeCreate",
     "TradeExecute",
     "_DistributeItem",
+    "_HarvestAdmin",
     "_PoolRegistry",
     "_SnapshotT2"
    ],
@@ -1926,6 +1932,14 @@
       "IDAnchor"
      ]
     }
+   },
+   "components_later": [
+    "TimePause"
+   ],
+   "components_later_in": {
+    "TimePause": [
+     "LibAuctionRegistry.setPause"
+    ]
    }
   },
   "BONUS": {
@@ -2650,6 +2664,14 @@
       "IDAnchor"
      ]
     }
+   },
+   "components_later": [
+    "HarvestMultiplier"
+   ],
+   "components_later_in": {
+    "HarvestMultiplier": [
+     "LibNode.setMultiplierByIndex"
+    ]
    }
   },
   "NPC": {
